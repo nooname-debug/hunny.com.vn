@@ -24,6 +24,9 @@
   <meta name="twitter:image" content="https://hunny.com.vn/assets/og-hunny-2.png">
   <link rel="apple-touch-icon" href="assets/favicon.png">
   <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="preload" as="image" href="assets/scene/facade.webp?v=4" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/logo.svg" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/ui/plank.webp?v=2" fetchpriority="high">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Be+Vietnam+Pro:wght@400;500;600&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,300;1,9..144,400&display=swap" onload="this.onload=null;this.rel='stylesheet'">
@@ -54,12 +57,12 @@
       <!-- 3 cảnh do ChatGPT vẽ: mặt tiền → bên trong → lò mở -->
       <div class="backdrop" aria-hidden="true">
         <img class="bd-facade" src="assets/scene/facade.webp?v=4" alt="">
-        <img class="bd-interior" fetchpriority="low" src="assets/scene/interior.webp?v=5" alt="">
-        <img class="bd-open" fetchpriority="low" src="assets/scene/oven-open-full.webp?v=2" alt="">
+        <img class="bd-interior" fetchpriority="low" data-src="assets/scene/interior.webp?v=5" alt="">
+        <img class="bd-open" fetchpriority="low" data-src="assets/scene/oven-open-full.webp?v=2" alt="">
       </div>
       <div class="stage" id="stage">
-        <img class="shot" id="shot-interior" fetchpriority="low" src="assets/scene/interior.webp?v=5" alt="" width="1536" height="1024">
-        <img class="shot" id="shot-open" fetchpriority="low" src="assets/scene/oven-open-full.webp?v=2" alt="" width="1536" height="1024">
+        <img class="shot" id="shot-interior" fetchpriority="low" data-src="assets/scene/interior.webp?v=5" alt="" width="1536" height="1024">
+        <img class="shot" id="shot-open" fetchpriority="low" data-src="assets/scene/oven-open-full.webp?v=2" alt="" width="1536" height="1024">
         <div class="shot facade-wrap" id="shot-facade">
           <img src="assets/scene/facade.webp?v=4" alt="Mặt tiền tiệm bánh gừng Hunny trong tuyết" width="1536" height="1024" fetchpriority="high">
         </div>
@@ -188,6 +191,6 @@
 </main>
 
 
-<script src="main.js?v=84" defer></script>
+<script src="main.js?v=85" defer></script>
 </body>
 </html>

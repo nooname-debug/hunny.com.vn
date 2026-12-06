@@ -416,6 +416,8 @@ Promise.race([
 ]).then(() => {
   document.body.classList.add('ready');
   requestAnimationFrame(loop);
+  // the walk-in pictures are needed only after scrolling: start them now that the first view is up
+  $$('#intro img[data-src]').forEach(img => { img.src = img.dataset.src; img.removeAttribute('data-src'); });
 });
 
 // In-page links (the sign → top, "Cách đặt bánh" → #order) scroll smoothly without writing #… into the address bar
