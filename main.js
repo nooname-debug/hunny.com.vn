@@ -167,7 +167,7 @@ gbGrid.innerHTML = PRODUCTS.map((p, i) => `
     <a class="gb-box" href="#order" aria-label="${p.name}${p.x2 ? ' (x2)' : ''}, ${vnd(p.price)} một chiếc">
       <img class="gb-case" src="assets/ui/glass-box.webp?v=1" alt="" width="720" height="855" loading="lazy">
       <img class="gb-shadow" src="assets/cookies/vt/${p.id}.webp?v=1" alt="" aria-hidden="true" loading="lazy">
-      <div class="gb-float"><div class="gb-tilt"><img class="gb-cookie" src="assets/cookies/vt/${p.id}.webp?v=1" alt="Bánh gừng ${p.name}" loading="lazy"></div></div>
+      <div class="gb-float"><div class="gb-tilt"><img class="gb-cookie" src="assets/cookies/vt/${p.id}.webp?v=1" alt="Bánh gừng Giáng Sinh vẽ tay hình ${p.name}" loading="lazy"></div></div>
       ${p.x2 ? '<span class="gb-x2"><img src="assets/ui/x2-card.webp?v=1" alt="" width="360" height="219" loading="lazy"><b>x2</b></span>' : ''}
       <div class="gb-plinth"><b>${p.name}</b><span>${vnd(p.price)}</span></div>
     </a>
