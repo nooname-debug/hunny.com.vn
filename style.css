@@ -361,7 +361,7 @@ section { position: relative; scroll-margin-top: calc(var(--nav-h, 96px) + 16px)
 @media (prefers-reduced-motion: reduce) { .gb-float, .gb-cookie, .gb-shadow, .gl-snow, .gl-cookie { animation: none !important; } }
 
 /* order: the v1 idea (honey ground, three tiers, a paper card), quieter — thin ink lines, no hard shadows, more air */
-.order { padding: clamp(72px, 9vw, 128px) clamp(18px, 4vw, 44px); background: var(--honey); color: var(--ink); }
+.order { position: relative; z-index: 1; margin-bottom: -3px; padding: clamp(72px, 9vw, 128px) clamp(18px, 4vw, 44px); background: var(--honey); color: var(--ink); }
 /* heading on its own row; below it the tiers and the Instagram block start on the same hairline */
 .order-wrap { display: grid; grid-template-columns: 1.1fr .9fr; grid-template-areas: 'head .' 'tiers ig'; column-gap: clamp(36px, 6vw, 104px);
   align-items: start; max-width: 1180px; margin: 0 auto; }
@@ -411,29 +411,45 @@ section { position: relative; scroll-margin-top: calc(var(--nav-h, 96px) + 16px)
 
 /* footer: a shop-front sign — GPT striped wallpaper (assets/scene/wallpaper.webp), the Hunny mark in antique gold with a
    small tracked caption, then contact and address in cream serif, stacked and centred between two hairline rules */
-.ft { position: relative; color: #FBF1E2; text-align: center; display: grid; justify-items: center; overflow: hidden;
-  background: #6E2A35 url(assets/scene/wallpaper.webp) center / cover;
-  padding: calc(var(--nav-h, 90px) + clamp(28px, 3.5vw, 56px)) 20px clamp(24px, 2.6vw, 36px); }   /* room for the docked sign */
+.ft { --fade: clamp(280px, 27vw, 440px); position: relative; margin-top: -1px; color: #4A2410; text-align: center;
+  display: grid; justify-items: center; overflow: hidden;
+  /* the honey of the order section above melts, with an eased curve, into the GPT honey–cream striped wallpaper */
+  background: linear-gradient(to bottom,
+    rgba(253, 206, 28, 1) calc(var(--fade) * 0),
+    rgba(253, 206, 28, 1) calc(var(--fade) * 0.06),
+    rgba(253, 206, 28, 0.99) calc(var(--fade) * 0.13),
+    rgba(253, 206, 28, 0.96) calc(var(--fade) * 0.2),
+    rgba(253, 206, 28, 0.9) calc(var(--fade) * 0.28),
+    rgba(253, 206, 28, 0.8) calc(var(--fade) * 0.36),
+    rgba(253, 206, 28, 0.66) calc(var(--fade) * 0.45),
+    rgba(253, 206, 28, 0.5) calc(var(--fade) * 0.54),
+    rgba(253, 206, 28, 0.34) calc(var(--fade) * 0.63),
+    rgba(253, 206, 28, 0.2) calc(var(--fade) * 0.72),
+    rgba(253, 206, 28, 0.1) calc(var(--fade) * 0.81),
+    rgba(253, 206, 28, 0.03) calc(var(--fade) * 0.9),
+    rgba(253, 206, 28, 0) calc(var(--fade) * 1)),
+    #F0BE2A url(assets/scene/wallpaper-honey.webp) center / cover;
+  padding: max(calc(var(--fade) * .82), calc(var(--nav-h, 90px) + clamp(28px, 3.5vw, 56px))) 20px clamp(24px, 2.6vw, 36px); }   /* room for the docked sign */
 .ft::after { content: ""; position: absolute; inset: 0; pointer-events: none;   /* darker towards the bottom, as on an old wall */
-  background: radial-gradient(ellipse 46% 62% at 50% 55%, rgba(40, 10, 12, .26), transparent 72%),
-    linear-gradient(to bottom, rgba(30, 10, 12, .06), rgba(30, 10, 12, .08) 55%, rgba(30, 10, 12, .42)); }
+  background: radial-gradient(ellipse 46% 52% at 50% 62%, rgba(255, 246, 222, .34), transparent 74%),   /* a soft light behind the text */
+    linear-gradient(to bottom, transparent calc(var(--fade) * .9), rgba(90, 44, 8, .14)); }
 .ft > * { position: relative; z-index: 1; }
 .ft-mark { display: grid; justify-items: center; gap: clamp(10px, 1.1vw, 16px); }
-.ft-logo-wrap { display: block; filter: drop-shadow(0 0 1px rgba(60, 22, 8, .9)) drop-shadow(0 3px 2px rgba(40, 12, 10, .6)) drop-shadow(0 10px 18px rgba(40, 12, 10, .4)); }
-.ft-logo { display: block; width: clamp(140px, 13vw, 200px); color: #D4A640; }
+.ft-logo-wrap { display: block; filter: drop-shadow(0 1px 0 rgba(255, 244, 214, .7)) drop-shadow(0 6px 14px rgba(110, 56, 8, .22)); }
+.ft-logo { display: block; width: clamp(140px, 13vw, 200px); color: #4A2410; }
 .ft-kicker { font-family: var(--serif); font-weight: 400; font-size: clamp(13px, 1.25vw, 19px); letter-spacing: .32em; padding-left: .32em;
   font-weight: 600; text-transform: uppercase; color: #D4A640;
   text-shadow: 0 0 1px rgba(60, 22, 8, .9), 0 2px 3px rgba(40, 12, 10, .7), 0 0 14px rgba(40, 12, 10, .45); }
 .ft-info { margin-top: clamp(48px, 5.5vw, 86px); width: min(100%, 560px); display: grid; justify-items: center; }
 .ft-block { display: grid; justify-items: center; gap: .12em; margin: 0; font-style: normal;
   font-family: var(--serif); font-weight: 400; font-size: clamp(24px, 2.6vw, 40px); line-height: 1.22; letter-spacing: .005em;
-  text-shadow: 0 2px 4px rgba(40, 12, 10, .55), 0 0 24px rgba(40, 12, 10, .35); }
+  text-shadow: 0 1px 0 rgba(255, 244, 214, .6), 0 0 22px rgba(255, 238, 196, .55); }
 .ft-block a { color: inherit; text-decoration: none; transition: color .4s var(--ease); }
-.ft-block a:hover { color: #F2C14E; }
-.ft-rule { width: 100%; height: 3px; border: 0; margin: clamp(28px, 3vw, 44px) 0; background: rgba(251, 241, 226, .88);
-  box-shadow: 0 2px 4px rgba(40, 12, 10, .35); }
+.ft-block a:hover { color: #8E2A1C; }
+.ft-rule { width: 100%; height: 3px; border: 0; margin: clamp(28px, 3vw, 44px) 0; background: rgba(74, 36, 16, .82);
+  box-shadow: 0 1px 0 rgba(255, 244, 214, .6); }
 .ft-copy { margin: clamp(56px, 6.5vw, 104px) 0 0; font-family: var(--serif); font-size: clamp(13px, 1.1vw, 16px); letter-spacing: .02em;
-  color: rgba(251, 241, 226, .78); text-shadow: 0 1px 3px rgba(40, 12, 10, .6); }
+  color: rgba(74, 36, 16, .78); text-shadow: 0 1px 0 rgba(255, 244, 214, .55); }
 
 /* reveal on scroll */
 .reveal { opacity: 0; translate: 0 36px; transition: opacity 1s var(--ease), translate 1s var(--ease); }
