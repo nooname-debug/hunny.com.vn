@@ -406,3 +406,14 @@ Promise.race([
   document.body.classList.add('ready');
   requestAnimationFrame(loop);
 });
+
+// In-page links (the sign → top, "Cách đặt bánh" → #order) scroll smoothly without writing #… into the address bar
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#"]');
+  if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  const id = a.getAttribute('href').slice(1);
+  e.preventDefault();
+  if (id === 'top' || !id) scrollTo({ top: 0, behavior: 'smooth' });
+  else document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+});
+if (location.hash === '#top') history.replaceState(null, '', location.pathname + location.search);
