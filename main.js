@@ -56,14 +56,15 @@ function layout() {
   const sticky = intro.querySelector('.intro-sticky');
   const full = sticky.clientHeight;                                  // the scene, including the bleed under the screen
   const bleed = Math.max(0, -parseFloat(getComputedStyle(sticky).marginBottom) || 0);
-  const vw = innerWidth, vh = full - bleed;                         // the part meant to be seen
+  // the layout width, not innerWidth: on iPhone innerWidth shrinks while the page is pinch-zoomed
+  const vw = document.documentElement.clientWidth || innerWidth, vh = full - bleed;   // the part meant to be seen
   const portrait = vw / vh < 0.9;
   const b = portrait ? vw / 1000 : Math.max(vw / 1536, vh / 1024);
   // docked sign during the intro, and the full-width bar after it
   const dockW = Math.min(340, Math.max(210, vw * 0.26)), dockH = dockW / 3.3;
   document.documentElement.style.setProperty('--nav-h', `${Math.round(dockH + 14)}px`);
   const cover = Math.max(vw / 1536, full / 1024);   // image scale that fills the whole scene
-  L = { vw, vh, full, b, cover, portrait, dockW, dockH, ih: innerHeight };
+  L = { vw, vh, full, b, cover, portrait, dockW, dockH, ih: innerHeight, iw: innerWidth };
 }
 
 function introProgress() {
@@ -385,7 +386,7 @@ plank.addEventListener('click', shakeSnow);
 //  Boot
 // ------------------------------------------------------------
 function loop(t) {
-  if (innerHeight !== L.ih || innerWidth !== L.vw) layout();   // phone address bar slid in/out
+  if (innerHeight !== L.ih || innerWidth !== L.iw) layout();   // phone address bar slid in/out
   renderIntro(t);
   renderHeader();
   renderLetter();
@@ -417,3 +418,21 @@ document.addEventListener('click', e => {
   else document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
 });
 if (location.hash === '#top') history.replaceState(null, '', location.pathname + location.search);
+
+// The walk-in is a scroll-driven scene: a stray double-tap or pinch blows the whole page up (the sign fills the screen).
+// Double-tap zoom is off everywhere (CSS touch-action); pinch / ctrl-wheel zoom is ignored while the intro is on screen.
+const introOnScreen = () => intro.getBoundingClientRect().bottom > 0;
+['gesturestart', 'gesturechange'].forEach(t => document.addEventListener(t, e => { if (introOnScreen()) e.preventDefault(); }, { passive: false }));
+document.addEventListener('touchmove', e => { if (e.touches.length > 1 && introOnScreen()) e.preventDefault(); }, { passive: false });
+addEventListener('wheel', e => { if (e.ctrlKey && introOnScreen()) e.preventDefault(); }, { passive: false });
+// a zoom Safari restored (reload, back/forward) is snapped back to 1, then pinch is allowed again
+function unzoom() {
+  if (!window.visualViewport || visualViewport.scale <= 1.01) return;
+  const meta = document.querySelector('meta[name="viewport"]'), base = meta.content;
+  meta.content = base + ', maximum-scale=1';
+  setTimeout(() => { meta.content = base; layout(); }, 300);
+}
+unzoom();
+addEventListener('pageshow', () => { unzoom(); layout(); });
+// the scene's own height can change without the window's (100lvh settling after load): re-measure then too
+if (window.ResizeObserver) new ResizeObserver(() => layout()).observe(intro.querySelector('.intro-sticky'));
