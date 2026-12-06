@@ -410,7 +410,7 @@ section { position: relative; scroll-margin-top: calc(var(--nav-h, 96px) + 16px)
 
 /* footer: a quiet signature — Hunny + mascot side by side, one line, then the phone number set huge across the page */
 .ft { background: var(--ink); color: #F3E6D2; text-align: center; display: grid; justify-items: center; overflow: hidden;
-  padding: calc(var(--nav-h, 80px) + clamp(40px, 5vw, 80px)) clamp(16px, 3vw, 40px) clamp(28px, 3vw, 40px); } /* clears the docked sign */
+  padding: clamp(56px, 5.5vw, 84px) clamp(16px, 3vw, 40px) clamp(28px, 3vw, 40px); }
 .ft-mark { display: flex; align-items: flex-end; justify-content: center; gap: 0; }
 .ft-logo { width: clamp(124px, 11.2vw, 166px); color: #FBF4E8; }
 .ft-mascot { width: clamp(92px, 8.4vw, 124px); height: auto; margin: 0 0 -2px clamp(-24px, -1.5vw, -14px); }
