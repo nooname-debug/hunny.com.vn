@@ -28,7 +28,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Be+Vietnam+Pro:wght@400;500;600&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,300;1,9..144,400&display=swap" rel="stylesheet">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Bakery", "name": "Hunny Bake", "alternateName": "Hunny", "description": "Bánh gừng Giáng Sinh vẽ tay — quà nhỏ gửi gia đình và đồng nghiệp dịp cuối năm. Đặt bánh qua Instagram @hunny.bakee.", "url": "https://hunny.com.vn/", "logo": "https://hunny.com.vn/assets/favicon.png", "image": "https://hunny.com.vn/assets/og-hunny-2.png", "telephone": "+84354501686", "priceRange": "11.000₫–12.000₫", "servesCuisine": "Bánh gừng", "areaServed": "VN", "sameAs": ["https://www.instagram.com/hunny.bakee/"], "address": {"@type": "PostalAddress", "streetAddress": "Ngõ 213 Giáp Nhất", "addressLocality": "Thanh Xuân", "addressRegion": "Hà Nội", "addressCountry": "VN"}}</script>
-  <link rel="stylesheet" href="style.css?v=119">
+  <link rel="stylesheet" href="style.css?v=125">
 </head>
 <body>
 
@@ -115,15 +115,21 @@
       <div class="gb-grid" id="gb-grid"></div>
     </section>
 
-    <!-- how to order: one GPT chalk board (hand-lettered steps + bulk discounts); a portrait board on phones.
+    <!-- how to order: a GPT chalk board cut in two at its own drawn rule (steps, then discounts), set apart for air (hand-lettered steps + bulk discounts); a portrait board on phones.
          The Instagram step is a real link laid over its drawing; the text is repeated for screen readers and search. -->
     <section class="order" id="order" aria-labelledby="order-title">
       <div class="board reveal">
         <picture>
-          <source media="(max-width: 700px)" srcset="assets/order/board-portrait.webp" width="1024" height="1536">
-          <img class="board-img" src="assets/order/board.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async">
+          <source media="(max-width: 700px)" srcset="assets/order/steps-m.webp" width="1024" height="646">
+          <img class="board-img" src="assets/order/steps.webp" alt="" width="1536" height="447" loading="lazy" decoding="async">
         </picture>
         <a class="board-ig" href="https://ig.me/m/hunny.bakee" target="_blank" rel="noopener" id="ig-order" aria-label="Nhắn Hunny qua Instagram @hunny.bakee"><span class="od-go" aria-hidden="true">↗</span></a>
+      </div>
+      <div class="board board-deals reveal">
+        <picture>
+          <source media="(max-width: 700px)" srcset="assets/order/deals-m.webp" width="1024" height="874">
+          <img class="board-img" src="assets/order/deals.webp" alt="" width="1536" height="559" loading="lazy" decoding="async">
+        </picture>
         <div class="sr-only">
           <h2 id="order-title">Cách đặt bánh</h2>
           <ol>

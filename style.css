@@ -363,18 +363,19 @@ section { position: relative; scroll-margin-top: calc(var(--nav-h, 96px) + 16px)
 /* order: a GPT chalk board in the hand-drawn style the user picked — sage ground, copper chalk lettering and doodles.
    The section takes the board's own sage so the drawing sits on one continuous wall. The Instagram step (column 2
    on desktop, row 2 on phones) is a real link over its drawing, marked with the red round arrow. */
-.order { background: rgb(167, 200, 183); padding: calc(var(--nav-h, 90px) + 4px) 0 20px; }
+.order { position: relative; z-index: 1; margin-bottom: -3px;   /* overlaps the footer's sage top: no seam row */
+  background: rgb(167, 200, 183); padding: calc(var(--nav-h, 90px) + clamp(20px, 3vw, 48px)) 0 clamp(40px, 5vw, 80px); }
 .board { position: relative; margin: 0 auto;
-  /* the whole board fits one screen under the docked sign (board is 3:2) */
-  width: min(100%, 1440px, (100vh - var(--nav-h, 90px) - 24px) * 1.5);
+  width: min(100% - 24px, 1320px);
   /* board on the wall: its edges melt into the section's sage */
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent), linear-gradient(transparent, #000 3%, #000 97%, transparent);
   -webkit-mask-composite: source-in;
           mask-image: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent), linear-gradient(transparent, #000 3%, #000 97%, transparent);
           mask-composite: intersect; }
 .board-img { display: block; width: 100%; height: auto; }
+.board-deals { margin-top: clamp(56px, 7vw, 120px); }   /* the two halves set well apart */
 /* the link covers the Instagram step: drawing, title and handle (percent of the board) */
-.board-ig { --x: 38.6; --y: 13.5; --w: 25.4; --h: 30; --ax: 62.9; --ay: 20.9;   /* link box and arrow centre, % of the board */
+.board-ig { --x: 38.6; --y: 30.9; --w: 25.4; --h: 68.7; --ax: 62.9; --ay: 47.9;   /* link box and arrow centre, % of the board */
   position: absolute; left: calc(var(--x) * 1%); top: calc(var(--y) * 1%); width: calc(var(--w) * 1%); height: calc(var(--h) * 1%); border-radius: 18px; }
 .board-ig .od-go { position: absolute; left: calc((var(--ax) - var(--x)) / var(--w) * 100%); top: calc((var(--ay) - var(--y)) / var(--h) * 100%); }
 .od-go { --s: clamp(34px, 3vw, 46px); display: grid; place-items: center; width: var(--s); height: var(--s); border-radius: 50%; margin: calc(var(--s) / -2) 0 0 calc(var(--s) / -2);
@@ -386,20 +387,25 @@ section { position: relative; scroll-margin-top: calc(var(--nav-h, 96px) + 16px)
 .board-ig:focus-visible { outline: 2px dashed #7A3E1C; outline-offset: 4px; }
 @media (prefers-reduced-motion: reduce) { .od-go::after { animation: none; } }
 @media (max-width: 700px) {
-  .order { padding: calc(var(--nav-h, 90px) - 6px) 0 8px; }   /* the title clears the docked sign */
+  .order { padding: calc(var(--nav-h, 90px) + 8px) 0 40px; }   /* the title clears the docked sign */
+  .board { width: 100%; }
+  .board-deals { margin-top: 44px; }
   .board { -webkit-mask-image: none; mask-image: none; }
-  .board-ig { --x: 14; --y: 19.6; --w: 74; --h: 11.4; --ax: 87.5; --ay: 26.6; }
+  .board-ig { --x: 14; --y: 46.6; --w: 74; --h: 27.1; --ax: 87.5; --ay: 63.3; }
   .od-go { --s: 32px; font-size: 14px; }
 }
 
 /* footer: a shop-front sign — GPT striped wallpaper (assets/scene/wallpaper.webp), the Hunny mark in antique gold with a
    small tracked caption, then contact and address in cream serif, stacked and centred between two hairline rules */
-.ft { position: relative; color: #FBF1E2; text-align: center; display: grid; justify-items: center; overflow: hidden;
-  background: #6E2A35 url(assets/scene/wallpaper.webp) center / cover;
-  padding: calc(var(--nav-h, 90px) + clamp(28px, 3.5vw, 56px)) 20px clamp(24px, 2.6vw, 36px); }   /* room for the docked sign */
+.ft { --fade: clamp(280px, 27vw, 440px); position: relative; margin-top: -1px; color: #FBF1E2; text-align: center; display: grid; justify-items: center; overflow: hidden;
+  /* the sage wall above runs on into the footer and the stripes surface through it: an eased fade, painted in the
+     footer's own background so there is no seam */
+  background: linear-gradient(rgba(167, 200, 183, 1) calc(var(--fade) * 0), rgba(167, 200, 183, 1) calc(var(--fade) * 0.06), rgba(167, 200, 183, 0.99) calc(var(--fade) * 0.13), rgba(167, 200, 183, 0.96) calc(var(--fade) * 0.2), rgba(167, 200, 183, 0.9) calc(var(--fade) * 0.28), rgba(167, 200, 183, 0.8) calc(var(--fade) * 0.36), rgba(167, 200, 183, 0.66) calc(var(--fade) * 0.45), rgba(167, 200, 183, 0.5) calc(var(--fade) * 0.54), rgba(167, 200, 183, 0.34) calc(var(--fade) * 0.63), rgba(167, 200, 183, 0.2) calc(var(--fade) * 0.72), rgba(167, 200, 183, 0.1) calc(var(--fade) * 0.81), rgba(167, 200, 183, 0.03) calc(var(--fade) * 0.9), rgba(167, 200, 183, 0) calc(var(--fade) * 1)),
+    #6E2A35 url(assets/scene/wallpaper.webp) center / cover;
+  padding: calc(var(--fade) * .82) 20px clamp(24px, 2.6vw, 36px); }   /* the sage fade runs first, then the mark */
 .ft::after { content: ""; position: absolute; inset: 0; pointer-events: none;   /* darker towards the bottom, as on an old wall */
-  background: radial-gradient(ellipse 46% 62% at 50% 55%, rgba(40, 10, 12, .26), transparent 72%),
-    linear-gradient(to bottom, rgba(30, 10, 12, .06), rgba(30, 10, 12, .08) 55%, rgba(30, 10, 12, .42)); }
+  background: radial-gradient(ellipse 46% 62% at 50% 62%, rgba(40, 10, 12, .26), transparent 72%),
+    linear-gradient(to bottom, transparent calc(var(--fade) * .9), rgba(30, 10, 12, .08) 60%, rgba(30, 10, 12, .42)); }
 .ft > * { position: relative; z-index: 1; }
 .ft-mark { display: grid; justify-items: center; gap: clamp(10px, 1.1vw, 16px); }
 .ft-logo-wrap { display: block; filter: drop-shadow(0 0 1px rgba(60, 22, 8, .9)) drop-shadow(0 3px 2px rgba(40, 12, 10, .6)) drop-shadow(0 10px 18px rgba(40, 12, 10, .4)); }
