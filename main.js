@@ -43,7 +43,7 @@ const plank = $('#plank'), plankBoard = $('.plank-board');
 const FACADE_ANCHOR = { x: 772, y: 632 }, INTERIOR_ANCHOR = { x: 767, y: 549 }, K = 1.55;
 // where the wooden sign hangs over the shop window on the facade (image px)
 const SIGN = { x: 770, y: 140, w: 480, h: 146 };
-const PLANK_CAP = 220 / 378; // carved end width ÷ plank height in plank.webp
+const PLANK_CAP = 132 / 227; // carved end width ÷ plank height in plank.webp (1274x227)
 const TRAY = { x: 768, y: 722 }; // centre of the full tray in oven-open-full
 const FIRE = { x: 775, y: 566 }; // heart of the flames in the open-oven image
 
@@ -344,7 +344,7 @@ function renderHeader() {
 
 // tap the sign: it swings and the snow on it shakes off, tumbling out to both sides.
 // The flakes are pieces of the sign's own snow (plank.webp), not drawn shapes.
-const PLANK_W = 2124, PLANK_H = 378;
+const PLANK_W = 2124, PLANK_H = 378;   // flake texture scale stays as before (backgroundSize is set explicitly)
 function shakeSnow() {
   const r = plank.getBoundingClientRect();
   plank.classList.remove('swing'); void plank.offsetWidth; plank.classList.add('swing');
@@ -397,12 +397,13 @@ addEventListener('resize', () => { layout(); });
 layout();
 renderHeader();
 
-const critical = [...$$('#intro img')].map(img => img.decode ? img.decode().catch(() => {}) : Promise.resolve());
+// only the first picture gates the loader; the walk-in pictures keep loading behind it (needed only after scrolling)
+const critical = [...$$('#intro img')].filter(img => /facade/.test(img.src)).map(img => img.decode ? img.decode().catch(() => {}) : Promise.resolve());
 let done = 0;
 critical.forEach(pr => pr.then(() => { done++; $('#loader .bar i').style.width = `${(done / critical.length) * 100}%`; }));
 Promise.race([
   Promise.all([...critical, document.fonts ? document.fonts.ready : Promise.resolve()]),
-  new Promise(r => setTimeout(r, 4500)),
+  new Promise(r => setTimeout(r, 3000)),
 ]).then(() => {
   document.body.classList.add('ready');
   requestAnimationFrame(loop);
