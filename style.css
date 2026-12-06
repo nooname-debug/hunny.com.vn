@@ -112,15 +112,24 @@ body.ready #loader { opacity: 0; visibility: hidden; }
 }
 .intro-info b { font-family: var(--head); font-size: 16px; }
 @media (max-width: 760px) { .intro-info { display: none; } }
+/* scroll cue: tracked cream caps over a soft dark fade, a thin line with a honey dot travelling down it */
 .scroll-hint {
-  position: absolute; left: 50%; transform: translateX(-50%); bottom: clamp(22px, 4vh, 44px);
-  display: flex; flex-direction: column; align-items: center; gap: 10px;
-  font-family: var(--head); font-weight: 700; font-size: 13px; color: var(--ink);
-  background: var(--honey); border: 2px solid var(--ink); border-radius: 999px; padding: 12px 14px 10px;
+  position: absolute; left: 50%; transform: translateX(-50%); bottom: clamp(18px, 3.4vh, 36px);
+  display: flex; flex-direction: column; align-items: center; gap: 14px; pointer-events: none;
+  font-family: var(--sans); font-weight: 600; font-size: 12.5px; letter-spacing: .24em; text-transform: uppercase; white-space: nowrap;
+  color: #FFF4E2; text-shadow: 0 1px 2px rgba(28, 14, 6, .5), 0 2px 14px rgba(28, 14, 6, .6);
 }
-.scroll-hint i { width: 12px; height: 12px; border-right: 2.5px solid; border-bottom: 2.5px solid; transform: rotate(45deg); animation: hint 1.6s ease-in-out infinite; }
-@keyframes hint { 50% { transform: translateY(5px) rotate(45deg); } }
-@media (max-width: 760px) { .scroll-hint { bottom: 16px; flex-direction: row; } }
+.scroll-hint::before { /* the fade sits behind the cue only, full width of the screen, and fades with it */
+  content: ""; position: absolute; z-index: -1; left: 50%; bottom: calc(-1 * clamp(18px, 3.4vh, 36px)); width: 100vw; margin-left: -50vw;
+  height: clamp(170px, 26vh, 240px); background: linear-gradient(to top, rgba(28, 14, 6, .62), rgba(28, 14, 6, .3) 45%, transparent);
+}
+.scroll-hint span { padding-left: .24em; }   /* balances the tracking after the last letter */
+.scroll-hint i { position: relative; width: 1.5px; height: clamp(40px, 6vh, 56px); background: rgba(255, 244, 226, .55); overflow: hidden; }
+.scroll-hint i::after { content: ""; position: absolute; left: -2.25px; top: 0; width: 6px; height: 16px; border-radius: 3px; background: #FDCE1C;
+  box-shadow: 0 0 8px rgba(253, 206, 28, .8); animation: hint-run 1.9s cubic-bezier(.6, 0, .3, 1) infinite; }
+@keyframes hint-run { 0% { transform: translateY(-16px); opacity: 0; } 20% { opacity: 1; } 80% { opacity: 1; } 100% { transform: translateY(var(--run, 56px)); opacity: 0; } }
+@media (max-width: 760px) { .scroll-hint { font-size: 12px; } }
+@media (prefers-reduced-motion: reduce) { .scroll-hint i::after { animation: none; top: 40%; } }
 
 .santa { position: absolute; inset: 0; overflow: hidden; opacity: 0; pointer-events: none; background: #8A3A16; }
 .santa img { position: absolute; left: 0; top: 0; max-width: none; transform-origin: 0 0; will-change: transform, opacity; }
