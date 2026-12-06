@@ -97,6 +97,7 @@ body.ready #loader { opacity: 0; visibility: hidden; }
    INTRO
    ===================================================== */
 #intro { position: relative; height: 690vh; }
+@media (max-width: 820px) { #intro { height: 420vh; } }   /* phones: the walk into the shop takes ~40% less scrolling */
 /* lvh = the screen with the browser bars hidden: when the phone's address bar slides away while scrolling,
    the scene is already that tall, so no empty band opens underneath */
 .intro-sticky { --bleed: 0px; position: sticky; top: 0; height: calc(100vh + var(--bleed)); height: calc(100lvh + var(--bleed));
