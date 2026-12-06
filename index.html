@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Hunny — Bánh gừng Giáng Sinh vẽ tay</title>
+  <meta name="description" content="Hunny — bánh gừng thủ công vẽ icing bằng tay cho mùa Giáng Sinh. 10 hình bánh, từ 11k, mua nhiều giảm tới 15%.">
+  <meta name="theme-color" content="#FBF4E8">
+  <meta property="og:title" content="Hunny — Christmas Menu">
+  <meta property="og:description" content="Bánh gừng thủ công cho mùa Giáng Sinh. 10 hình bánh, từ 11k.">
+  <meta property="og:image" content="assets/photos/hunny-photo-02-green-gift-bags.webp">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Be+Vietnam+Pro:wght@400;500;600&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300;1,9..144,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=97">
+</head>
+<body>
+
+<div id="loader" aria-hidden="true">
+  <span class="logo"></span>
+  <div class="bar"><i></i></div>
+</div>
+
+<header class="nav" id="nav">
+  <!-- the wooden shop sign (ChatGPT asset) is the header: it hangs on the facade, then docks at the top; tap it to shake the snow off -->
+  <a href="#top" class="plank" id="plank" aria-label="Hunny — về đầu trang"><span class="plank-board"><span class="plank-logo"></span></span></a>
+</header>
+
+<main id="top">
+
+  <!-- ============ 1 · INTRO: walk up to the shop window, the oven opens ============ -->
+  <section id="intro" aria-label="Ghé tiệm Hunny">
+    <div class="intro-sticky">
+      <!-- 3 cảnh do ChatGPT vẽ: mặt tiền → bên trong → lò mở -->
+      <div class="backdrop" aria-hidden="true">
+        <img class="bd-facade" src="assets/scene/facade.webp?v=3" alt="">
+        <img class="bd-interior" src="assets/scene/interior.webp?v=4" alt="">
+        <img class="bd-open" src="assets/scene/oven-open-full.webp?v=1" alt="">
+      </div>
+      <div class="stage" id="stage">
+        <img class="shot" id="shot-interior" src="assets/scene/interior.webp?v=4" alt="" width="1536" height="1024">
+        <img class="shot" id="shot-open" src="assets/scene/oven-open-full.webp?v=1" alt="" width="1536" height="1024">
+        <div class="shot facade-wrap" id="shot-facade">
+          <img src="assets/scene/facade.webp?v=3" alt="Mặt tiền tiệm bánh gừng Hunny trong tuyết" width="1536" height="1024" fetchpriority="high">
+        </div>
+      </div>
+
+      <div class="intro-info" id="intro-info">
+        <p><b>Christmas batch 2026</b><br>Bánh gừng thủ công, vẽ icing bằng tay — đặt trước qua Instagram.</p>
+      </div>
+      <div class="scroll-hint" id="scroll-hint"><span>Cuộn để ghé tiệm</span><i></i></div>
+
+
+    </div>
+  </section>
+
+  <!-- ============ 2 · SHOP (showcase) ============ -->
+  <div class="shop" id="shop">
+
+    <section class="gift-letter" id="gift-letter" aria-label="Thư từ Hunny — nghệ thuật trao gửi">
+      <div class="gl-sky" aria-hidden="true">
+        <img src="assets/scene/snow-sky.webp?v=1" srcset="assets/scene/snow-sky-960.webp?v=1 960w, assets/scene/snow-sky.webp?v=1 1536w" sizes="100vw" alt="" loading="lazy">
+        <i class="gl-snow far"></i><i class="gl-snow near"></i>
+      </div>
+      <div class="gl-sticky" id="gl-sticky">
+        <div class="gl-letter" id="gl-letter">
+          <img class="gl-paper" src="assets/scene/letter-blank.webp?v=1" alt="" aria-hidden="true" width="1122" height="1402">
+          <canvas class="gl-ink" id="gl-ink" width="1122" height="1402" aria-hidden="true"></canvas>
+          <div class="sr-only">
+            <p>Gửi bạn,</p>
+            <p>Mùa này, tiệm Hunny nướng từng mẻ bánh gừng nhỏ và vẽ icing bằng tay cho từng chiếc.</p>
+            <p>Mười hình bánh, mỗi chiếc một túi, kèm một thẻ chúc nhỏ — để bạn trao cho người thương, đồng nghiệp hay cả nhà.</p>
+            <p>Giòn tan, thơm gừng, ngọt vừa đủ.</p>
+            <p>Thân mến, Hunny</p>
+            <p>T.B. Mua nhiều giảm tới 15%.</p>
+          </div>
+        </div>
+        <div class="gl-bags" id="gl-bags">
+          <p class="gl-hint" id="gl-hint" aria-hidden="true">Chiếc bánh nào <i>dành cho bạn</i>? <span>↓</span></p>
+          <div class="gl-track" id="gl-track"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="marquee" aria-label="Điều Hunny hứa">
+      <div class="mq-track">
+        <span>Nướng từng mẻ nhỏ</span><i>✦</i><span>Vẽ icing bằng tay</span><i>✦</i><span>Gói quà sẵn kèm thẻ</span><i>✦</i><span>Giòn tan, ngọt vừa đủ</span><i>✦</i><span>Mua nhiều giảm tới 15%</span><i>✦</i>
+        <span>Nướng từng mẻ nhỏ</span><i>✦</i><span>Vẽ icing bằng tay</span><i>✦</i><span>Gói quà sẵn kèm thẻ</span><i>✦</i><span>Giòn tan, ngọt vừa đủ</span><i>✦</i><span>Mua nhiều giảm tới 15%</span><i>✦</i>
+      </div>
+    </div>
+
+    <section class="menu" id="menu">
+      <div class="sec-head menu-head">
+        <p class="mh-kicker">Hunny · Giáng Sinh 2026</p>
+        <h2 class="mh-title"><span class="mh-script">Christmas</span><span class="mh-sub">Menu</span></h2>
+        <a href="#order" class="link-arrow">Cách đặt bánh <span>→</span></a>
+      </div>
+      <div class="gb-grid" id="gb-grid"></div>
+    </section>
+
+    <section class="order" id="order">
+      <div class="order-wrap">
+        <div class="order-head reveal">
+          <p class="eyebrow">Mua nhiều · giảm thêm</p>
+          <h2>Đặt càng nhiều,<br> tiết kiệm càng nhiều</h2>
+        </div>
+        <div class="order-left reveal">
+          <ul class="tiers">
+            <li class="tier"><b>8%</b><span>từ 20 chiếc</span></li>
+            <li class="tier"><b>10%</b><span>từ 50 chiếc</span></li>
+            <li class="tier"><b>15%</b><span>từ 100 chiếc</span></li>
+          </ul>
+          <p class="hint">Mức giảm tính trên tổng số chiếc trong một đơn, trộn hình nào cũng được.</p>
+        </div>
+        <div class="order-card reveal">
+          <img class="od-gingy" src="assets/cookies/sm/gingy-ve.webp" alt="" width="640" height="640" loading="lazy">
+          <h3 class="od-live"><i aria-hidden="true"></i>Đang nhận đơn qua Instagram</h3>
+          <a class="ig-handle" href="https://ig.me/m/hunny.bakee" target="_blank" rel="noopener" id="ig-order" aria-label="Nhắn Hunny qua Instagram @hunny.bakee"><b>@hunny.bakee</b><span class="od-go" aria-hidden="true">↗</span></a>
+          <p class="od-text">Nhắn tên bánh và số lượng, Hunny sẽ xác nhận lịch giao &amp; phí ship.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="ft">
+      <div class="ft-mark">
+        <span class="logo ft-logo" role="img" aria-label="Hunny"></span>
+        <img class="ft-mascot" src="assets/mascot.svg" alt="" width="620" height="664" loading="lazy">
+      </div>
+      <p class="ft-line">Hunny · Bánh gừng Giáng Sinh vẽ tay</p>
+      <a class="ft-phone" href="tel:+84354501686" aria-label="Gọi Hunny: 0354 501 686">0354 501 686</a>
+      <p class="ft-copy">© 2026 Hunny · <a href="https://www.instagram.com/hunny.bakee/" target="_blank" rel="noopener">@hunny.bakee</a></p>
+    </footer>
+  </div>
+</main>
+
+
+<script src="main.js?v=75" defer></script>
+</body>
+</html>
