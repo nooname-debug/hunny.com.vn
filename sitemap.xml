@@ -1,4 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://hunny.com.vn/</loc><lastmod>2026-12-07</lastmod></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://hunny.com.vn/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <image:image><image:loc>https://hunny.com.vn/assets/scene/facade.webp?v=4</image:loc></image:image>
+    <image:image><image:loc>https://hunny.com.vn/assets/cookies/gingy-moc.webp</image:loc></image:image>
+    <image:image><image:loc>https://hunny.com.vn/assets/cookies/gingy-ve.webp</image:loc></image:image>
+    <image:image><image:loc>https://hunny.com.vn/assets/cookies/hinh-nhan.webp</image:loc></image:image>
+    <image:image><image:loc>https://hunny.com.vn/assets/cookies/cay-thong.webp</image:loc></image:image>
+    <image:image><image:loc>https://hunny.com.vn/assets/cookies/gang-tay.webp</image:loc></image:image>
+    <image:image><image:loc>https://hunny.com.vn/assets/cookies/bong-tuyet.webp</image:loc></image:image>
+    <image:image><image:loc>https://hunny.com.vn/assets/cookies/ngoi-sao.webp</image:loc></image:image>
+    <image:image><image:loc>https://hunny.com.vn/assets/cookies/chuong.webp</image:loc></image:image>
+    <image:image><image:loc>https://hunny.com.vn/assets/cookies/keo-gay.webp</image:loc></image:image>
+    <image:image><image:loc>https://hunny.com.vn/assets/cookies/nguoi-tuyet.webp</image:loc></image:image>
+    <image:image><image:loc>https://hunny.com.vn/assets/order/stack-3.webp</image:loc></image:image>
+  </url>
 </urlset>
