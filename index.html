@@ -28,7 +28,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Be+Vietnam+Pro:wght@400;500;600&family=Fuzzy+Bubbles:wght@700&family=Patrick+Hand&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,300;1,9..144,400&display=swap" rel="stylesheet">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Bakery", "name": "Hunny Bake", "alternateName": "Hunny", "description": "Bánh gừng Giáng Sinh vẽ tay — quà nhỏ gửi gia đình và đồng nghiệp dịp cuối năm. Đặt bánh qua Instagram @hunny.bakee.", "url": "https://hunny.com.vn/", "logo": "https://hunny.com.vn/assets/favicon.png", "image": "https://hunny.com.vn/assets/og-hunny-2.png", "telephone": "+84354501686", "priceRange": "11.000₫–12.000₫", "servesCuisine": "Bánh gừng", "areaServed": "VN", "sameAs": ["https://www.instagram.com/hunny.bakee/"], "address": {"@type": "PostalAddress", "streetAddress": "Ngõ 213 Giáp Nhất", "addressLocality": "Thanh Xuân", "addressRegion": "Hà Nội", "addressCountry": "VN"}}</script>
-  <link rel="stylesheet" href="style.css?v=128">
+  <link rel="stylesheet" href="style.css?v=129">
 </head>
 <body>
 
@@ -115,6 +115,21 @@
       <div class="gb-grid" id="gb-grid"></div>
     </section>
 
+    <!-- chalk: a grain that breaks the strokes up and roughens their edges, applied to the real text (legible, selectable) -->
+    <svg class="chalk-defs" width="0" height="0" aria-hidden="true" focusable="false">
+      <filter id="chalk" x="-3%" y="-12%" width="106%" height="124%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency=".5 1.4" numOctaves="3" seed="4" result="grain"/>
+        <feDisplacementMap in="SourceGraphic" in2="grain" scale="2.6" xChannelSelector="R" yChannelSelector="G" result="rough"/>
+        <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -5 0 0 0 3.25" result="holes"/>
+        <feComposite in="rough" in2="holes" operator="in"/>
+      </filter>
+      <filter id="chalk-fine" x="-3%" y="-12%" width="106%" height="124%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="9" result="grain"/>
+        <feDisplacementMap in="SourceGraphic" in2="grain" scale="1.2" xChannelSelector="R" yChannelSelector="G" result="rough"/>
+        <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -3.4 0 0 0 2.6" result="holes"/>
+        <feComposite in="rough" in2="holes" operator="in"/>
+      </filter>
+    </svg>
     <section class="order" id="order">
       <div class="order-wrap">
         <div class="order-head reveal">
