@@ -197,10 +197,10 @@ const gl = $('#gift-letter'), glLetter = $('#gl-letter'), glBags = $('#gl-bags')
   glTrack.innerHTML = `
     <div class="gl-item gl-pick" style="--r:0deg">
       <a class="gb-box gl-glass" href="#menu" aria-label="Chọn bánh của bạn: xem thực đơn">
-        <img class="gb-case" src="assets/ui/glass-box-warm.webp?v=1" alt="" width="720" height="855" decoding="async">
+        <img class="gb-case" src="assets/ui/glass-box-warm.webp?v=1" alt="" width="720" height="855" decoding="async" loading="lazy">
         ${PRODUCTS.map(p => `<div class="gl-slide" aria-hidden="true">
-          <img class="gl-shade" src="assets/cookies/vt/${p.id}.webp?v=1" alt="" decoding="async">
-          <div class="gl-c"><img class="gl-cookie" src="assets/cookies/vt/${p.id}.webp?v=1" alt="" decoding="async"></div>
+          <img class="gl-shade" src="assets/cookies/vt/${p.id}.webp?v=1" alt="" decoding="async" loading="lazy">
+          <div class="gl-c"><img class="gl-cookie" src="assets/cookies/vt/${p.id}.webp?v=1" alt="" decoding="async" loading="lazy"></div>
         </div>`).join('')}
         <div class="gb-plinth"><b>Chọn bánh của bạn</b></div>
       </a>
@@ -215,7 +215,10 @@ const gl = $('#gift-letter'), glLetter = $('#gl-letter'), glBags = $('#gl-bags')
     el.classList.toggle('side', Math.abs(k) === 1);
   });
   place();
-  new IntersectionObserver(es => { seen = es[0].isIntersecting; }).observe(glTrack);
+  new IntersectionObserver(es => {
+    seen = es[0].isIntersecting;
+    if (seen) $$('img[loading="lazy"]', glTrack).forEach(i => { i.loading = 'eager'; });   // the whole line, before it slides
+  }, { rootMargin: '600px 0px' }).observe(glTrack);
   setInterval(() => { if (seen && !document.hidden) { cur = (cur + 1) % N; place(); } }, 2800);
 }
 // the letter is GPT handwriting, written by a pen as you scroll: every ink pixel knows when the pen reaches it
@@ -223,6 +226,12 @@ const gl = $('#gift-letter'), glLetter = $('#gl-letter'), glBags = $('#gl-bags')
 const INK = { ready: false, p: -1 };
 (async () => {
   const cv = $('#gl-ink'), ctx = cv.getContext('2d');
+  // the letter sits below the long intro: fetch its ink only once the first view is up
+  await new Promise(go => {
+    if (document.body.classList.contains('ready')) return go();
+    new MutationObserver((_, o) => { if (document.body.classList.contains('ready')) { o.disconnect(); go(); } })
+      .observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  });
   const load = u => fetch(u).then(r => r.blob()).then(b => createImageBitmap(b, { premultiplyAlpha: 'none', colorSpaceConversion: 'none' }));
   const [inkBmp, timeBmp] = await Promise.all([load('assets/scene/ink.webp?v=1'), load('assets/scene/ink-time.png?v=1')]);
   const W = inkBmp.width, H = inkBmp.height;
