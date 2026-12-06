@@ -53,14 +53,17 @@ const walkP = p => Math.min(p * WALK, 0.72);
 
 let L = { vw: 0, vh: 0, b: 1, portrait: false };
 function layout() {
-  const vw = innerWidth, vh = intro.querySelector('.intro-sticky').clientHeight;
+  const sticky = intro.querySelector('.intro-sticky');
+  const full = sticky.clientHeight;                                  // the scene, including the bleed under the screen
+  const bleed = Math.max(0, -parseFloat(getComputedStyle(sticky).marginBottom) || 0);
+  const vw = innerWidth, vh = full - bleed;                         // the part meant to be seen
   const portrait = vw / vh < 0.9;
   const b = portrait ? vw / 1000 : Math.max(vw / 1536, vh / 1024);
   // docked sign during the intro, and the full-width bar after it
   const dockW = Math.min(340, Math.max(210, vw * 0.26)), dockH = dockW / 3.3;
   document.documentElement.style.setProperty('--nav-h', `${Math.round(dockH + 14)}px`);
-  const cover = Math.max(vw / 1536, vh / 1024);   // image scale that fills the whole screen
-  L = { vw, vh, b, cover, portrait, dockW, dockH };
+  const cover = Math.max(vw / 1536, full / 1024);   // image scale that fills the whole scene
+  L = { vw, vh, full, b, cover, portrait, dockW, dockH, ih: innerHeight };
 }
 
 function introProgress() {
@@ -93,10 +96,11 @@ const backOut = t => { const c = 1.6; return 1 + (c + 1) * Math.pow(t - 1, 3) + 
 
 // camera: which image point (fx, fy) sits at screen point (sx, sy), at image scale si
 function cam(P) {
-  const { vw, vh, b, cover } = L;
+  const { vw, vh, full, b, cover } = L;
   const p = walkP(P);
   // never smaller than the screen: the facade covers it at first, the interior once we are inside
-  const si = Math.max(zoomAt(p) * b, lerp(cover / K, cover, smooth(0.26, 0.4, p)));
+  // (the interior already covers by the time the facade starts fading at 0.26, so nothing shows through)
+  const si = Math.max(zoomAt(p) * b, lerp(cover / K, cover, smooth(0.08, 0.26, p)));
   const tf = smooth(0.5, 0.72, p); // handle → tray
   const fx = lerp(INTERIOR_ANCHOR.x, TRAY.x, tf);
   const fy = lerp(INTERIOR_ANCHOR.y, TRAY.y, tf);
@@ -104,8 +108,20 @@ function cam(P) {
   const b0 = Math.max(b, cover);   // the facade's scale at the start (fills the screen)
   const s0x = vw / 2 + (FACADE_ANCHOR.x - 768) * b0, s0y = vh / 2 + (FACADE_ANCHOR.y - 512) * b0;
   const m = smooth(0, 0.45, p);
-  const sx = lerp(s0x, vw / 2, m), sy = lerp(s0y, vh * 0.54, m) + vh * 0.08 * tf; // tray sits a bit low: room for the docked sign
-  return { si, fx, fy, sx, sy };
+  let sx = lerp(s0x, vw / 2, m), sy = lerp(s0y, vh * 0.54, m) + vh * 0.08 * tf; // tray sits a bit low: room for the docked sign
+  // keep the image that shows covering the whole scene (no empty band at any edge): the facade first, the interior once inside
+  const fit = (ax, ay, s) => {
+    let dx = 0, dy = 0;
+    const l = sx - ax * s, r = sx + (1536 - ax) * s, t = sy - ay * s, btm = sy + (1024 - ay) * s;
+    if (l > 0) dx = -l; else if (r < vw) dx = vw - r;
+    if (t > 0) dy = -t; else if (btm < full) dy = full - btm;
+    return [dx, dy];
+  };
+  const fIn = fit(fx, fy, si);
+  const fOut = fit(FACADE_ANCHOR.x + (fx - INTERIOR_ANCHOR.x) / K, FACADE_ANCHOR.y + (fy - INTERIOR_ANCHOR.y) / K, si * K);
+  // each image gets its own fit: the interior/oven always cover; the facade (and its sign) shifted by fdx, fdy
+  sx += fIn[0]; sy += fIn[1];
+  return { si, fx, fy, sx, sy, fdx: fOut[0] - fIn[0], fdy: fOut[1] - fIn[1] };
 }
 
 let ip = 0, lastT = 0;
@@ -121,11 +137,11 @@ function renderIntro(time) {
   const p = ip, { vw, vh, portrait } = L;
   const q = walkP(p);                       // shop-walk progress
 
-  const { si, fx, fy, sx, sy } = cam(p);
+  const { si, fx, fy, sx, sy, fdx, fdy } = cam(p);
   place(shotInterior, si, fx, fy, sx, sy);
   place(shotOpen, si, fx, fy, sx, sy);
   // the facade is drawn so its oven lines up with the interior's oven
-  place(shotFacade, si * K, FACADE_ANCHOR.x + (fx - INTERIOR_ANCHOR.x) / K, FACADE_ANCHOR.y + (fy - INTERIOR_ANCHOR.y) / K, sx, sy);
+  place(shotFacade, si * K, FACADE_ANCHOR.x + (fx - INTERIOR_ANCHOR.x) / K, FACADE_ANCHOR.y + (fy - INTERIOR_ANCHOR.y) / K, sx + fdx, sy + fdy);
 
   const inside = smooth(0.26, 0.4, q);   // facade → interior
   const open = smooth(0.46, 0.58, q);    // oven opens
@@ -310,7 +326,7 @@ function renderHeader() {
   const { vw, dockW, dockH } = L;
   const c = cam(ip), sf = c.si * K;
   const ax = FACADE_ANCHOR.x + (c.fx - INTERIOR_ANCHOR.x) / K, ay = FACADE_ANCHOR.y + (c.fy - INTERIOR_ANCHOR.y) / K;
-  const scene = { x: c.sx + (SIGN.x - ax) * sf, y: c.sy + (SIGN.y - ay) * sf, w: SIGN.w * sf, h: SIGN.h * sf };
+  const scene = { x: c.sx + c.fdx + (SIGN.x - ax) * sf, y: c.sy + c.fdy + (SIGN.y - ay) * sf, w: SIGN.w * sf, h: SIGN.h * sf };
   const dock = { x: vw / 2, y: 10 + dockH / 2, w: dockW, h: dockH };
   const d = easeIO(smooth(0, 0.14, walkP(ip)));
   const mix = (a, b, t) => ({ x: lerp(a.x, b.x, t), y: lerp(a.y, b.y, t), w: lerp(a.w, b.w, t), h: lerp(a.h, b.h, t) });
@@ -369,6 +385,7 @@ plank.addEventListener('click', shakeSnow);
 //  Boot
 // ------------------------------------------------------------
 function loop(t) {
+  if (innerHeight !== L.ih || innerWidth !== L.vw) layout();   // phone address bar slid in/out
   renderIntro(t);
   renderHeader();
   renderLetter();
