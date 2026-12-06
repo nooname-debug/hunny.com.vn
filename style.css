@@ -360,88 +360,47 @@ section { position: relative; scroll-margin-top: calc(var(--nav-h, 96px) + 16px)
 @media (max-width: 640px) { .gb-tag { font-size: 13px; margin-top: 8px; } }
 @media (prefers-reduced-motion: reduce) { .gb-float, .gb-cookie, .gb-shadow, .gl-snow, .gl-cookie { animation: none !important; } }
 
-/* order: the v1 idea (honey ground, three tiers, a paper card), quieter — thin ink lines, no hard shadows, more air */
-.order { position: relative; z-index: 1; margin-bottom: -3px; padding: clamp(72px, 9vw, 128px) clamp(18px, 4vw, 44px); background: var(--honey); color: var(--ink); }
-/* heading on its own row; below it the tiers and the Instagram block start on the same hairline */
-.order-wrap { display: grid; grid-template-columns: 1.1fr .9fr; grid-template-areas: 'head .' 'tiers ig'; column-gap: clamp(36px, 6vw, 104px);
-  align-items: start; max-width: 1180px; margin: 0 auto; }
-.order-head { grid-area: head; }
-.order-left { grid-area: tiers; }
-.order-card { grid-area: ig; }
+/* order: "the more cookies, the more you save", told with three GPT cookie stacks (assets/order/stack-*.webp) that grow
+   from left to right on one shelf line, each with its discount under it; then the Instagram call, all centred on the honey */
+.order { position: relative; z-index: 1; margin-bottom: -3px; padding: clamp(80px, 9vw, 136px) clamp(18px, 4vw, 44px) clamp(64px, 7vw, 108px);
+  background: var(--honey); color: var(--ink); text-align: center; }
+.order-wrap { max-width: 1040px; margin: 0 auto; }
 .order-head .eyebrow { margin-bottom: 14px; }
-.order-head h2 { text-wrap: balance; margin: 0 0 clamp(32px, 4vw, 48px); font-size: clamp(34px, 4.2vw, 58px); line-height: 1.04; }
-.tiers { list-style: none; margin: 0 0 20px; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr);
-  border-top: 1px solid rgba(28, 20, 14, .35); border-bottom: 1px solid rgba(28, 20, 14, .35); }
-.tier { padding: 20px 0 18px 20px; }
-.tier:first-child { padding-left: 0; }
-.tier + .tier { border-left: 1px solid rgba(28, 20, 14, .2); }
-.tier b { display: block; font-family: var(--head); font-weight: 800; font-size: clamp(30px, 3vw, 42px); letter-spacing: -.03em; line-height: 1; }
-.tier span { display: block; margin-top: 8px; font-size: 14px; color: rgba(28, 20, 14, .72); }
-.hint { margin: 0; font-size: 14px; line-height: 1.6; color: rgba(28, 20, 14, .72); max-width: 44ch; }
-/* Instagram: no box — a hairline, a live dot, the handle as the link with a round ink button, and a GPT gingerbread man waving hi */
-.order-card { position: relative; padding-top: 24px; border-top: 1px solid rgba(28, 20, 14, .35); }
-.od-gingy { position: absolute; right: 0; top: clamp(-118px, -9vw, -92px); width: clamp(104px, 9vw, 132px); height: auto;
-  transform-origin: 50% 90%; animation: od-wave 3.2s var(--ease) infinite; filter: drop-shadow(0 10px 12px rgba(28, 20, 14, .18)); }
-@keyframes od-wave { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(5deg); } }
-.od-live { display: flex; align-items: center; gap: 10px; margin: 0 0 13px; font-family: var(--head); font-weight: 700; font-size: 11.5px; line-height: 1;
+.order-head h2 { margin: 0; font-size: clamp(36px, 4.6vw, 66px); line-height: 1.02; letter-spacing: -.03em; text-wrap: balance; }
+.steps { list-style: none; margin: clamp(44px, 5.5vw, 80px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); }
+.step { display: grid; justify-items: center; }
+.step-fig { --h: clamp(150px, 17vw, 240px); display: flex; align-items: flex-end; justify-content: center; width: 100%; height: var(--h);
+  border-bottom: 1px solid rgba(28, 20, 14, .38); }
+.step-fig img { display: block; width: auto; filter: drop-shadow(0 10px 8px rgba(120, 66, 0, .22)); }
+.step:nth-child(1) img { height: 60%; }
+.step:nth-child(2) img { height: 80%; }
+.step:nth-child(3) img { height: 100%; }
+.step b { margin-top: clamp(18px, 2vw, 26px); font-family: var(--head); font-weight: 800; font-size: clamp(42px, 5vw, 72px); line-height: 1; letter-spacing: -.045em; }
+.step-q { margin-top: 8px; font-size: 15px; color: rgba(28, 20, 14, .72); }
+.hint { margin: clamp(26px, 3vw, 38px) auto 0; max-width: 46ch; font-size: 14px; line-height: 1.6; color: rgba(28, 20, 14, .72); }
+/* Instagram: a live line, the handle as the link with the red button, a short note */
+.order-cta { margin-top: clamp(56px, 6.5vw, 96px); display: grid; justify-items: center; }
+.od-live { display: flex; align-items: center; gap: 10px; margin: 0 0 14px; font-family: var(--head); font-weight: 700; font-size: 11.5px; line-height: 1;
   letter-spacing: .16em; text-transform: uppercase; color: rgba(28, 20, 14, .78); }
 .od-live i { position: relative; width: 7px; height: 7px; border-radius: 50%; background: #2F7A3E; }
 .od-live i::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: #2F7A3E; animation: od-ping 2s ease-out infinite; }
 @keyframes od-ping { to { transform: scale(3); opacity: 0; } }
-.order-card .ig-handle { display: flex; align-items: center; justify-content: space-between; gap: 20px; color: var(--ink); text-decoration: none; }
-.order-card .ig-handle b { font-family: var(--head); font-weight: 800; font-size: clamp(34px, 3.8vw, 52px); letter-spacing: -.035em; line-height: 1.05;
+.order-cta .ig-handle { display: inline-flex; align-items: center; gap: clamp(14px, 1.6vw, 22px); color: var(--ink); text-decoration: none; }
+.order-cta .ig-handle b { font-family: var(--head); font-weight: 800; font-size: clamp(34px, 4.2vw, 58px); letter-spacing: -.035em; line-height: 1.05;
   background: linear-gradient(currentColor, currentColor) 0 100% / 0 2px no-repeat; padding-bottom: 4px; transition: background-size .5s var(--ease); }
-/* the icon: bright Christmas red on the honey, cream arrow, a soft red ring breathing out of it every few seconds */
-.od-go { position: relative; flex: none; display: grid; place-items: center; width: clamp(54px, 4.6vw, 64px); aspect-ratio: 1; border-radius: 50%;
+.od-go { position: relative; flex: none; display: grid; place-items: center; width: clamp(50px, 4.4vw, 62px); aspect-ratio: 1; border-radius: 50%;
   background: #D8262E; color: #FFF6E6; font-family: var(--sans); font-size: 22px; box-shadow: 0 10px 20px -10px rgba(150, 20, 28, .7);
   transition: transform .45s var(--ease), background .3s; }
 .od-go::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid #D8262E; animation: od-ring 2.6s ease-out infinite; pointer-events: none; }
 @keyframes od-ring { 0% { transform: scale(1); opacity: .7; } 70%, 100% { transform: scale(1.55); opacity: 0; } }
-.order-card .ig-handle:hover b { background-size: 100% 2px; }
-.order-card .ig-handle:hover .od-go { transform: rotate(45deg) scale(1.06); background: #B01822; }
-.od-text { margin: 16px 0 0; font-size: 14px; line-height: 1.6; color: rgba(28, 20, 14, .72); max-width: 34ch; }
-@media (prefers-reduced-motion: reduce) { .od-gingy, .od-live i::after, .od-go::after { animation: none; } }
-@media (max-width: 860px) {
-  .order-wrap { grid-template-columns: 1fr; grid-template-areas: 'head' 'tiers' 'ig'; }
-  .order-card { margin-top: 112px; }
-  .od-gingy { width: 92px; top: -84px; right: 4px; }
-  .tier { padding-left: 14px; }
-  .tier span { font-size: 12.5px; }
-}
-
-/* order, written in chalk: the same layout and honey ground, the lettering redone in two hand fonts with full Vietnamese
-   marks (Fuzzy Bubbles' soft edges read as chalk), dark ink on the honey for easy reading, lines drawn a little thicker */
-.order-wrap { --chalk: #271C14; --chalk-soft: rgba(39, 28, 20, .82); --chalk-line: rgba(39, 28, 20, .55); color: var(--chalk);
-  grid-template-areas: 'head head' 'tiers ig'; }
-.order-head .eyebrow { font-family: "Patrick Hand", var(--sans); font-style: normal; font-size: clamp(22px, 2.1vw, 28px); color: var(--chalk-soft); letter-spacing: .01em; }
-.order-head h2 { font-family: "Fuzzy Bubbles", var(--head); font-weight: 700; font-size: clamp(32px, 4vw, 56px); line-height: 1.16; letter-spacing: 0; color: var(--chalk); }
-.tiers { border-top: 2px solid var(--chalk-line); border-bottom: 2px solid var(--chalk-line); }
-.tier + .tier { border-left: 2px solid rgba(32, 22, 14, .24); }
-.tier b { font-family: "Fuzzy Bubbles", var(--head); font-weight: 700; font-size: clamp(34px, 3.3vw, 46px); letter-spacing: 0; color: var(--chalk); }
-.tier span { margin-top: 10px; font-family: "Patrick Hand", var(--sans); font-size: 21px; color: var(--chalk-soft); }
-.hint, .od-text { font-family: "Patrick Hand", var(--sans); font-size: 21px; line-height: 1.45; color: var(--chalk-soft); }
-.order-card { border-top: 2px solid var(--chalk-line); }
-.od-live { font-family: "Patrick Hand", var(--sans); font-weight: 400; font-size: 18px; letter-spacing: .12em; color: var(--chalk-soft); }
-.order-card .ig-handle { color: var(--chalk); }
-.order-card .ig-handle b { font-family: "Fuzzy Bubbles", var(--head); font-weight: 700; font-size: clamp(32px, 3.6vw, 50px); letter-spacing: 0; }
-.chalk-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
-/* the chalk itself: big lettering gets the coarse grain, small text a finer, lighter one so it stays easy to read;
-   lines are drawn through the same grain. The red button and the gingerbread stay clean. */
-.order-head h2, .tier b, .order-card .ig-handle b { filter: url(#chalk); }
-.order-head .eyebrow, .tier span, .hint, .od-text, .od-live { filter: url(#chalk-fine); }
-.tiers { position: relative; border-top: 0; border-bottom: 0; }
-.tier + .tier { border-left: 0; position: relative; }
-.tiers::before, .tiers::after, .tier + .tier::before, .order-card::before { content: ""; position: absolute; pointer-events: none;
-  background: var(--chalk-line); filter: url(#chalk-line); }
-.tiers::before, .tiers::after { left: 0; right: 0; height: 2px; }
-.tiers::before { top: 0; } .tiers::after { bottom: 0; }
-.tier + .tier::before { left: 0; top: 10px; bottom: 10px; width: 2px; background: rgba(39, 28, 20, .32); }
-.order-card { border-top: 0; }
-.order-card::before { left: 0; right: 0; top: 0; height: 2px; }
-@media (max-width: 860px) {
-  .order-wrap { grid-template-areas: 'head' 'tiers' 'ig'; }
-  .tier span { font-size: 17px; }
-  .hint, .od-text { font-size: 19px; }
+.order-cta .ig-handle:hover b { background-size: 100% 2px; }
+.order-cta .ig-handle:hover .od-go { transform: rotate(45deg) scale(1.06); background: #B01822; }
+.od-text { margin: 14px 0 0; font-size: 14px; line-height: 1.6; color: rgba(28, 20, 14, .72); max-width: 36ch; }
+@media (prefers-reduced-motion: reduce) { .od-live i::after, .od-go::after { animation: none; } }
+@media (max-width: 600px) {
+  .step-fig { --h: 132px; }
+  .step b { font-size: 34px; }
+  .step-q { font-size: 12.5px; }
 }
 
 /* footer: a shop-front sign — GPT striped wallpaper (assets/scene/wallpaper.webp), the Hunny mark in antique gold with a
