@@ -97,7 +97,9 @@ body.ready #loader { opacity: 0; visibility: hidden; }
    INTRO
    ===================================================== */
 #intro { position: relative; height: 690vh; }
-.intro-sticky { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: #E9A46A; }
+/* lvh = the screen with the browser bars hidden: when the phone's address bar slides away while scrolling,
+   the scene is already that tall, so no empty band opens underneath */
+.intro-sticky { position: sticky; top: 0; height: 100vh; height: 100lvh; overflow: hidden; background: #E9A46A; }
 .backdrop, .stage { position: absolute; inset: 0; overflow: hidden; }
 .backdrop img { position: absolute; inset: -5%; width: 110%; height: 110%; object-fit: cover; filter: blur(22px) saturate(1.1) brightness(.85); opacity: 0; will-change: opacity; }
 .backdrop .bd-facade { opacity: 1; }
@@ -114,13 +116,14 @@ body.ready #loader { opacity: 0; visibility: hidden; }
 @media (max-width: 760px) { .intro-info { display: none; } }
 /* scroll cue: tracked cream caps over a soft dark fade, a thin line with a honey dot travelling down it */
 .scroll-hint {
-  position: absolute; left: 50%; transform: translateX(-50%); bottom: clamp(18px, 3.4vh, 36px);
+  --hb: clamp(18px, 3.4vh, 36px);
+  position: absolute; left: 50%; transform: translateX(-50%); bottom: var(--hb);
   display: flex; flex-direction: column; align-items: center; gap: 14px; pointer-events: none;
   font-family: var(--sans); font-weight: 600; font-size: 12.5px; letter-spacing: .24em; text-transform: uppercase; white-space: nowrap;
   color: #FFF4E2; text-shadow: 0 1px 2px rgba(28, 14, 6, .5), 0 2px 14px rgba(28, 14, 6, .6);
 }
 .scroll-hint::before { /* the fade sits behind the cue only, full width of the screen, and fades with it */
-  content: ""; position: absolute; z-index: -1; left: 50%; bottom: calc(-1 * clamp(18px, 3.4vh, 36px)); width: 100vw; margin-left: -50vw;
+  content: ""; position: absolute; z-index: -1; left: 50%; bottom: calc(-1 * var(--hb)); width: 100vw; margin-left: -50vw;
   height: clamp(170px, 26vh, 240px); background: linear-gradient(to top, rgba(28, 14, 6, .62), rgba(28, 14, 6, .3) 45%, transparent);
 }
 .scroll-hint span { padding-left: .24em; }   /* balances the tracking after the last letter */
@@ -129,6 +132,8 @@ body.ready #loader { opacity: 0; visibility: hidden; }
   box-shadow: 0 0 8px rgba(253, 206, 28, .8); animation: hint-run 1.9s cubic-bezier(.6, 0, .3, 1) infinite; }
 @keyframes hint-run { 0% { transform: translateY(-16px); opacity: 0; } 20% { opacity: 1; } 80% { opacity: 1; } 100% { transform: translateY(var(--run, 56px)); opacity: 0; } }
 @media (max-width: 760px) { .scroll-hint { font-size: 12px; } }
+/* the scene runs under the phone's address bar; lift the cue by the bar's height so it is never hidden */
+@supports (height: 100lvh) { .scroll-hint { --hb: calc(clamp(18px, 3.4vh, 36px) + 100lvh - 100svh); } }
 @media (prefers-reduced-motion: reduce) { .scroll-hint i::after { animation: none; top: 40%; } }
 
 .santa { position: absolute; inset: 0; overflow: hidden; opacity: 0; pointer-events: none; background: #8A3A16; }
@@ -200,7 +205,7 @@ section { position: relative; scroll-margin-top: calc(var(--nav-h, 96px) + 16px)
 .gift-letter { position: relative; height: 600vh; --warm: #F2DCBC;
   background: linear-gradient(180deg, var(--cream) 0, var(--warm) 22vh, var(--warm) calc(100% - 22vh), var(--cream) 100%); }
 .gl-sky { /* GPT winter sky + falling GPT snow; fades into the warm room as the letter is written */
-  position: sticky; top: 0; height: 100vh; height: 100svh; margin-bottom: -100vh; margin-bottom: -100svh;
+  position: sticky; top: 0; height: 100vh; height: 100lvh; margin-bottom: -100vh; margin-bottom: -100lvh;
   overflow: hidden; pointer-events: none; opacity: calc(1 - var(--w, 0) * var(--w, 0)); }
 .gl-sky img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(calc(1.1 - .1 * var(--w, 0)));
   /* the cold dusk warms up as it fades, so the blend never turns grey */
@@ -218,7 +223,7 @@ section { position: relative; scroll-margin-top: calc(var(--nav-h, 96px) + 16px)
 }
 .gl-sticky > * { position: relative; }
 .gl-sticky {
-  position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden;
+  position: sticky; top: 0; height: 100vh; height: 100lvh; overflow: hidden;
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: clamp(24px, 4vw, 72px);
   padding: calc(var(--nav-h) + 8px) clamp(18px, 4vw, 56px) 24px;
 }
