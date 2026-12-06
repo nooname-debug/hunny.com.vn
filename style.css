@@ -411,7 +411,7 @@ section { position: relative; scroll-margin-top: calc(var(--nav-h, 96px) + 16px)
 
 /* order, written in chalk: the same layout and honey ground, the lettering redone in two hand fonts with full Vietnamese
    marks (Fuzzy Bubbles' soft edges read as chalk), dark ink on the honey for easy reading, lines drawn a little thicker */
-.order-wrap { --chalk: #20160E; --chalk-soft: rgba(32, 22, 14, .8); --chalk-line: rgba(32, 22, 14, .42); color: var(--chalk);
+.order-wrap { --chalk: #271C14; --chalk-soft: rgba(39, 28, 20, .82); --chalk-line: rgba(39, 28, 20, .55); color: var(--chalk);
   grid-template-areas: 'head head' 'tiers ig'; }
 .order-head .eyebrow { font-family: "Patrick Hand", var(--sans); font-style: normal; font-size: clamp(22px, 2.1vw, 28px); color: var(--chalk-soft); letter-spacing: .01em; }
 .order-head h2 { font-family: "Fuzzy Bubbles", var(--head); font-weight: 700; font-size: clamp(32px, 4vw, 56px); line-height: 1.16; letter-spacing: 0; color: var(--chalk); }
@@ -432,12 +432,12 @@ section { position: relative; scroll-margin-top: calc(var(--nav-h, 96px) + 16px)
 .tiers { position: relative; border-top: 0; border-bottom: 0; }
 .tier + .tier { border-left: 0; position: relative; }
 .tiers::before, .tiers::after, .tier + .tier::before, .order-card::before { content: ""; position: absolute; pointer-events: none;
-  background: var(--chalk-line); filter: url(#chalk); }
-.tiers::before, .tiers::after { left: 0; right: 0; height: 2.5px; }
+  background: var(--chalk-line); filter: url(#chalk-line); }
+.tiers::before, .tiers::after { left: 0; right: 0; height: 2px; }
 .tiers::before { top: 0; } .tiers::after { bottom: 0; }
-.tier + .tier::before { left: 0; top: 0; bottom: 0; width: 2.5px; background: rgba(32, 22, 14, .3); }
+.tier + .tier::before { left: 0; top: 10px; bottom: 10px; width: 2px; background: rgba(39, 28, 20, .32); }
 .order-card { border-top: 0; }
-.order-card::before { left: 0; right: 0; top: 0; height: 2.5px; }
+.order-card::before { left: 0; right: 0; top: 0; height: 2px; }
 @media (max-width: 860px) {
   .order-wrap { grid-template-areas: 'head' 'tiers' 'ig'; }
   .tier span { font-size: 17px; }

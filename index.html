@@ -28,7 +28,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Be+Vietnam+Pro:wght@400;500;600&family=Fuzzy+Bubbles:wght@700&family=Patrick+Hand&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,300;1,9..144,400&display=swap" rel="stylesheet">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Bakery", "name": "Hunny Bake", "alternateName": "Hunny", "description": "Bánh gừng Giáng Sinh vẽ tay — quà nhỏ gửi gia đình và đồng nghiệp dịp cuối năm. Đặt bánh qua Instagram @hunny.bakee.", "url": "https://hunny.com.vn/", "logo": "https://hunny.com.vn/assets/favicon.png", "image": "https://hunny.com.vn/assets/og-hunny-2.png", "telephone": "+84354501686", "priceRange": "11.000₫–12.000₫", "servesCuisine": "Bánh gừng", "areaServed": "VN", "sameAs": ["https://www.instagram.com/hunny.bakee/"], "address": {"@type": "PostalAddress", "streetAddress": "Ngõ 213 Giáp Nhất", "addressLocality": "Thanh Xuân", "addressRegion": "Hà Nội", "addressCountry": "VN"}}</script>
-  <link rel="stylesheet" href="style.css?v=129">
+  <link rel="stylesheet" href="style.css?v=130">
 </head>
 <body>
 
@@ -115,19 +115,28 @@
       <div class="gb-grid" id="gb-grid"></div>
     </section>
 
-    <!-- chalk: a grain that breaks the strokes up and roughens their edges, applied to the real text (legible, selectable) -->
+    <!-- chalk: powdery grain on the real text (legible, selectable). The strokes thin out in a fine mottle instead of
+         breaking into holes, edges get a faint dust; lines are one continuous chalk stroke with a slight wobble -->
     <svg class="chalk-defs" width="0" height="0" aria-hidden="true" focusable="false">
-      <filter id="chalk" x="-3%" y="-12%" width="106%" height="124%" color-interpolation-filters="sRGB">
-        <feTurbulence type="fractalNoise" baseFrequency=".5 1.4" numOctaves="3" seed="4" result="grain"/>
-        <feDisplacementMap in="SourceGraphic" in2="grain" scale="2.6" xChannelSelector="R" yChannelSelector="G" result="rough"/>
-        <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -5 0 0 0 3.25" result="holes"/>
-        <feComposite in="rough" in2="holes" operator="in"/>
+      <filter id="chalk" x="-4%" y="-14%" width="108%" height="128%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="1.5 .75" numOctaves="3" seed="3" result="grain"/>
+        <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -2.6 0 0 0 2.05" result="mottle"/>
+        <feGaussianBlur in="SourceGraphic" stdDeviation=".7" result="soft"/>
+        <feComposite in="SourceGraphic" in2="mottle" operator="in" result="body"/>
+        <feComponentTransfer in="soft" result="dust"><feFuncA type="linear" slope=".28"/></feComponentTransfer>
+        <feMerge><feMergeNode in="dust"/><feMergeNode in="body"/></feMerge>
       </filter>
-      <filter id="chalk-fine" x="-3%" y="-12%" width="106%" height="124%" color-interpolation-filters="sRGB">
-        <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="9" result="grain"/>
-        <feDisplacementMap in="SourceGraphic" in2="grain" scale="1.2" xChannelSelector="R" yChannelSelector="G" result="rough"/>
-        <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -3.4 0 0 0 2.6" result="holes"/>
-        <feComposite in="rough" in2="holes" operator="in"/>
+      <filter id="chalk-fine" x="-3%" y="-14%" width="106%" height="128%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="1.8 1" numOctaves="2" seed="8" result="grain"/>
+        <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -1.6 0 0 0 1.75" result="mottle"/>
+        <feComposite in="SourceGraphic" in2="mottle" operator="in"/>
+      </filter>
+      <filter id="chalk-line" x="-1%" y="-300%" width="102%" height="700%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="1.4 .6" numOctaves="3" seed="5" result="grain"/>
+        <feTurbulence type="fractalNoise" baseFrequency=".012 .3" numOctaves="1" seed="2" result="wave"/>
+        <feDisplacementMap in="SourceGraphic" in2="wave" scale="3" xChannelSelector="R" yChannelSelector="G" result="wobbly"/>
+        <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -2.2 0 0 0 1.85" result="mottle"/>
+        <feComposite in="wobbly" in2="mottle" operator="in"/>
       </filter>
     </svg>
     <section class="order" id="order">
