@@ -59,7 +59,8 @@ function layout() {
   // docked sign during the intro, and the full-width bar after it
   const dockW = Math.min(340, Math.max(210, vw * 0.26)), dockH = dockW / 3.3;
   document.documentElement.style.setProperty('--nav-h', `${Math.round(dockH + 14)}px`);
-  L = { vw, vh, b, portrait, dockW, dockH };
+  const cover = Math.max(vw / 1536, vh / 1024);   // image scale that fills the whole screen
+  L = { vw, vh, b, cover, portrait, dockW, dockH };
 }
 
 function introProgress() {
@@ -92,14 +93,16 @@ const backOut = t => { const c = 1.6; return 1 + (c + 1) * Math.pow(t - 1, 3) + 
 
 // camera: which image point (fx, fy) sits at screen point (sx, sy), at image scale si
 function cam(P) {
-  const { vw, vh, b } = L;
+  const { vw, vh, b, cover } = L;
   const p = walkP(P);
-  const si = zoomAt(p) * b;
+  // never smaller than the screen: the facade covers it at first, the interior once we are inside
+  const si = Math.max(zoomAt(p) * b, lerp(cover / K, cover, smooth(0.26, 0.4, p)));
   const tf = smooth(0.5, 0.72, p); // handle → tray
   const fx = lerp(INTERIOR_ANCHOR.x, TRAY.x, tf);
   const fy = lerp(INTERIOR_ANCHOR.y, TRAY.y, tf);
   // the focus starts where the fitted facade puts it and eases to the centre
-  const s0x = vw / 2 + (FACADE_ANCHOR.x - 768) * b, s0y = vh / 2 + (FACADE_ANCHOR.y - 512) * b;
+  const b0 = Math.max(b, cover);   // the facade's scale at the start (fills the screen)
+  const s0x = vw / 2 + (FACADE_ANCHOR.x - 768) * b0, s0y = vh / 2 + (FACADE_ANCHOR.y - 512) * b0;
   const m = smooth(0, 0.45, p);
   const sx = lerp(s0x, vw / 2, m), sy = lerp(s0y, vh * 0.54, m) + vh * 0.08 * tf; // tray sits a bit low: room for the docked sign
   return { si, fx, fy, sx, sy };
