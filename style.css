@@ -265,8 +265,11 @@ section { position: relative; scroll-margin-top: calc(var(--nav-h, 96px) + 16px)
 /* the one step: an empty glass box from the menu, a + where the cookie would float */
 .gl-pick { --step: 530; overflow-x: clip; /* the waiting cookies further down the line never widen the page; the line fades at the edges */
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); }
-.gl-pick .gl-glass { width: min(100%, clamp(230px, 23vw, 350px)); transform: scale(calc(.86 + .14 * var(--f))); transition: none; }
-.gl-pick .gl-glass .gb-case { width: 100%; aspect-ratio: auto; transform: none; filter: none; } /* glass-box-warm = the menu's GPT case, re-lit to the room's warm beige */
+.gl-pick .gl-glass { width: min(100%, clamp(230px, 23vw, 350px)); transform: scale(calc(.86 + .14 * var(--f))); transition: none;
+  touch-action: pan-y; cursor: grab; -webkit-user-select: none; user-select: none; } /* drag sideways to change the cookie; vertical swipes still scroll */
+.gl-pick.drag .gl-glass { cursor: grabbing; }
+.gl-pick.drag .gl-slide, .gl-pick.drag .gl-c { transition: opacity .9s var(--ease); } /* the line follows the finger exactly */
+.gl-pick .gl-glass .gb-case { width: 100%; aspect-ratio: 720 / 855; transform: none; filter: none; -webkit-user-drag: none; } /* glass-box-warm = the menu's GPT case, re-lit to the room's warm beige */
 .gl-slide { /* one cookie of the line; --s = its place: 0 in the box, ±1 beside it */
   position: absolute; inset: 0; pointer-events: none; opacity: 0;
   transform: translateX(calc(var(--s, 0) * var(--step) * var(--u))); transition: transform 1.3s var(--ease), opacity .9s var(--ease); }

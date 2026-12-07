@@ -205,21 +205,59 @@ const gl = $('#gift-letter'), glLetter = $('#gl-letter'), glBags = $('#gl-bags')
         <div class="gb-plinth"><b>Chọn bánh của bạn</b></div>
       </a>
     </div>`;
-  const slides = $$('.gl-slide', glTrack), N = slides.length;
-  let cur = 0, seen = false;
-  const place = () => slides.forEach((el, i) => {
+  const slides = $$('.gl-slide', glTrack), N = slides.length, glass = $('.gl-glass', glTrack), pick = $('.gl-pick', glTrack);
+  let cur = 0, seen = false, rest = 0;
+  // off = how far the line is being dragged, in steps (positive = towards the right)
+  const place = (off = 0) => slides.forEach((el, i) => {
     let k = (i - cur + N) % N;
     if (k > N / 2) k -= N;                        // -4 … 5: 0 = in the box, ±1 = beside it, the rest hidden
-    el.style.setProperty('--s', k);
-    el.classList.toggle('c', k === 0);
-    el.classList.toggle('side', Math.abs(k) === 1);
+    const s = k + off;
+    el.style.setProperty('--s', Math.round(s * 1000) / 1000);
+    el.classList.toggle('c', Math.abs(s) < .5);
+    el.classList.toggle('side', Math.abs(s) >= .5 && Math.abs(s) < 1.5);
   });
   place();
+  // where the box comes to rest depends on its measured height: measure again once the glass picture is in
+  $('.gb-case', glass).addEventListener('load', () => glLayout());
+  // drag / swipe sideways: the line follows the finger, then settles on the nearest cookie
+  let drag = null, moved = false;
+  const stepPx = () => glass.offsetWidth / 876 * parseFloat(getComputedStyle(pick).getPropertyValue('--step'));
+  glass.addEventListener('dragstart', e => e.preventDefault());
+  glass.addEventListener('pointerdown', e => {
+    if (e.button) return;
+    drag = { x: e.clientX, y: e.clientY, id: e.pointerId, step: stepPx(), on: false };
+    moved = false;
+  });
+  glass.addEventListener('pointermove', e => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const dx = e.clientX - drag.x;
+    if (!drag.on) {
+      if (Math.abs(dx) < 6 || Math.abs(dx) < Math.abs(e.clientY - drag.y)) return;
+      drag.on = moved = true; pick.classList.add('drag'); glass.setPointerCapture(e.pointerId);
+    }
+    place(clamp(dx / drag.step, -2.4, 2.4));
+  });
+  const release = e => {
+    if (!drag || e.pointerId !== drag.id) return;
+    if (drag.on) {
+      const off = clamp((e.clientX - drag.x) / drag.step, -2.4, 2.4);
+      // a short flick is enough to move one cookie
+      const n = Math.abs(off) < .5 && Math.abs(off) > .12 ? Math.sign(off) : Math.round(off);
+      cur = ((cur - n) % N + N) % N;
+      pick.classList.remove('drag');
+      place();
+      rest = Date.now() + 6000;                   // let the chosen cookie stay a while before the line moves on
+    }
+    drag = null;
+  };
+  glass.addEventListener('pointerup', release);
+  glass.addEventListener('pointercancel', release);
+  glass.addEventListener('click', e => { if (moved) { e.preventDefault(); moved = false; } }, true);
   new IntersectionObserver(es => {
     seen = es[0].isIntersecting;
     if (seen) $$('img[loading="lazy"]', glTrack).forEach(i => { i.loading = 'eager'; });   // the whole line, before it slides
   }, { rootMargin: '600px 0px' }).observe(glTrack);
-  setInterval(() => { if (seen && !document.hidden) { cur = (cur + 1) % N; place(); } }, 2800);
+  setInterval(() => { if (seen && !drag && !document.hidden && Date.now() > rest) { cur = (cur + 1) % N; place(); } }, 2800);
 }
 // the letter is GPT handwriting, written by a pen as you scroll: every ink pixel knows when the pen reaches it
 // (ink-time.png = distance travelled along the stroke, stroke after stroke, line after line)
